@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - v1.78.2-dev
+      - feature/mac-screen-sharing-login
 
   workflow_dispatch:
     inputs:
