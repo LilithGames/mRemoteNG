@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [1.78.2]
 ### Fixed
 - fixed VNC and ARD sessions reacting slowly (most screen updates waited 100 ms or more) and freezing at random, often showing "Connecting to VNC host, please wait..." for good, with servers that use ZRLE such as macOS Screen Sharing
+- fixed letters typed into VNC and ARD sessions arriving as a wrong character while a local input method such as Microsoft Pinyin was in Chinese mode, which made it impossible to type passwords
 - VNC and ARD sessions are much faster: the next screen update is requested while the current one is processed, ZRLE is decoded several times faster, and the mouse pointer is drawn locally with the shape of the remote one. ARD connections use 16-bit colors
 - fixed text in new RDP connections being drawn without anti-aliasing: new connections now default to font smoothing on and 32-bit color. The RDP client is told it is on a modem link so that the performance options are applied as set, so the old defaults (font smoothing off, 16-bit color) were applied too; existing connections keep their settings
 - fixed app hanging on exit when PuTTY never read the password pipe; the pipe now times out and its name is no longer guessable
