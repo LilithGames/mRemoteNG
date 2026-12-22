@@ -16,6 +16,21 @@ namespace mRemoteNG.Connection.Protocol.ARD
         {
         }
 
+        public override bool Initialize()
+        {
+            if (!base.Initialize()) return false;
+
+            // macOS sends the whole screen in one go. With 16-bit colours that is less than half the data,
+            // which makes the session much more responsive, and the difference is hardly visible.
+            if (Control is VncSharpCore.RemoteDesktop vnc)
+            {
+                vnc.BitsPerPixel = 16;
+                vnc.Depth = 16;
+            }
+
+            return true;
+        }
+
         public new enum Defaults
         {
             Port = 5900
